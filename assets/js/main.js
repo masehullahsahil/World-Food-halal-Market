@@ -1,3 +1,8 @@
+// The store's WhatsApp Community invite link. Paste it between the quotes,
+// e.g. "https://chat.whatsapp.com/...". While it is empty, every "Join on
+// WhatsApp" section on the site stays hidden.
+const WHATSAPP_INVITE = "";
+
 // Give the fixed header a shadow once the page scrolls, so it reads as a
 // layer above the content instead of a flat band welded to the hero.
 document.addEventListener("DOMContentLoaded", () => {
@@ -76,95 +81,32 @@ document.addEventListener("DOMContentLoaded", () => {
   reduced.addEventListener("change", apply);
 });
 
-// Weekly-specials email signup: posts the visitor's name and email as JSON
-// to the store dashboard's subscriber endpoint, which validates, normalizes
-// and stores the signup. That endpoint only accepts browser calls from this
-// site's origin, so the form has to live here. Success swaps the form for a
-// thank-you in place; an error is shown inline and the typed values stay put
-// so the visitor can fix them and retry.
+// Show the WhatsApp sections once there is a real invite link.
 document.addEventListener("DOMContentLoaded", () => {
-  const forms = document.querySelectorAll("[data-signup-form]");
-  if (!forms.length) return;
+  if (!/^https:\/\/(chat\.whatsapp\.com|(www\.)?whatsapp\.com\/channel)\/\w+/.test(WHATSAPP_INVITE)) return;
 
-  const ENDPOINT = "https://world-food-ai-agent-system.vercel.app/api/email/subscribers";
-  // Mirror of the endpoint's own checks, so an obvious typo is caught before
-  // the round trip; the server still has the final say.
-  const EMAIL_PATTERN = /^[^\s@<>()[\]\\.,;:"']{1,64}@[^\s@<>()[\]\\.,;:"']{1,253}\.[^\s@<>()[\]\\.,;:"']{2,}$/;
-  const MAX_EMAIL_LENGTH = 254;
-  const MAX_NAME_LENGTH = 120;
-
-  forms.forEach(form => {
-    const band = form.closest(".signup-band");
-    const success = band ? band.querySelector("[data-signup-success]") : null;
-    const successText = success ? success.querySelector("[data-signup-success-text]") : null;
-    const status = form.querySelector("[data-signup-status]");
-    const button = form.querySelector("button[type='submit']");
-    const nameInput = form.querySelector("input[name='name']");
-    const emailInput = form.querySelector("input[name='email']");
-
-    function showError(message) {
-      if (!status) return;
-      status.textContent = message;
-      status.hidden = false;
-    }
-
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      if (status) {
-        status.textContent = "";
-        status.hidden = true;
-      }
-
-      const name = nameInput ? nameInput.value.trim() : "";
-      const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
-
-      if (!email) {
-        showError("Please enter your email address.");
-        if (emailInput) emailInput.focus();
-        return;
-      }
-      if (email.length > MAX_EMAIL_LENGTH || !EMAIL_PATTERN.test(email)) {
-        showError("That email address does not look complete.");
-        if (emailInput) emailInput.focus();
-        return;
-      }
-      if (name.length > MAX_NAME_LENGTH) {
-        showError("Name is too long.");
-        if (nameInput) nameInput.focus();
-        return;
-      }
-
-      if (button) {
-        button.disabled = true;
-        button.textContent = "Signing up…";
-      }
-
-      try {
-        const response = await fetch(ENDPOINT, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ email, name: name || null, source: "website" })
-        });
-        const data = await response.json().catch(() => null);
-        if (!response.ok || !data || !data.subscribed) {
-          throw new Error(data && data.error ? data.error : "Something went wrong — please try again.");
-        }
-        if (success) {
-          if (data.alreadySubscribed && successText) {
-            successText.textContent = "This address is already on the list — watch your inbox for fresh deals from World Food Halal Market.";
-          }
-          form.hidden = true;
-          success.hidden = false;
-        }
-      } catch (error) {
-        showError(error && error.name === "TypeError"
-          ? "We could not reach the signup service — please check your connection and try again."
-          : error.message);
-        if (button) {
-          button.disabled = false;
-          button.textContent = "Sign up";
-        }
-      }
-    });
+  document.querySelectorAll("[data-whatsapp]").forEach(section => {
+    section.querySelectorAll("[data-whatsapp-link]").forEach(link => { link.href = WHATSAPP_INVITE; });
+    section.hidden = false;
   });
+});
+
+// Seasonal content takes itself down: data-show-until="YYYY-MM-DD" is the last
+// day it shows.
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-show-until]").forEach(element => {
+    if (new Date() > new Date(`${element.dataset.showUntil}T23:59:59`)) element.hidden = true;
+  });
+});
+
+// Count taps on Call, Directions and WhatsApp links in Google Analytics, so the
+// store can see what brings customers in. Only the tap is counted.
+document.addEventListener("click", event => {
+  const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+  if (!link || typeof window.gtag !== "function") return;
+
+  const href = link.href;
+  if (href.startsWith("tel:")) window.gtag("event", "call_click");
+  else if (href.startsWith("https://www.google.com/maps/dir/")) window.gtag("event", "directions_click");
+  else if (link.hasAttribute("data-whatsapp-link")) window.gtag("event", "whatsapp_click");
 });

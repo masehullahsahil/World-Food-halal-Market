@@ -103,45 +103,46 @@
   <section class="section categories">
 
     <!-- ==========================================================
-         WEEKLY SPECIALS: EDIT ITEMS BELOW
+         FOOD SPECIALS: EDIT ITEMS BELOW
          ==========================================================
-         HOW TO UPDATE THIS PAGE
-
-         1. To SHOW specials:
-              - Delete the whole block marked "DEFAULT STATE" further down.
-              - Un-comment the block marked "SPECIALS LIST" and edit the cards.
-
-         2. Each special is one <div class="special-card"> ... </div> block.
-              <h3>          the item name, e.g. Fresh Goat Meat
-              <p>           one short sentence about the item
+         1. To SHOW specials: delete the block marked "NO SPECIALS LISTED"
+            and remove the two comment lines around "FOOD SPECIALS LIST".
+         2. Each special is one <div class="special-card"> ... </div> block:
+              <h3>                          the item, e.g. Fresh Goat Meat
+              <p>                           one short sentence
               <span class="special-price">  the offer, e.g. $5.99/lb this week
+            Copy a block to add one. Delete a block to remove one.
+         3. When the specials end, put both blocks back as they are now.
 
-         3. To add another special, copy one whole <div class="special-card">
-            block and paste it below the last one, then edit the text.
+         Food goes here. Furniture and other goods go in the "ALSO IN
+         STORE" section further down.
 
-         4. To remove a special, delete its whole <div class="special-card"> block.
-
-         5. When the specials end, put the "DEFAULT STATE" block back and
-            comment out the "SPECIALS LIST" block again.
-
-         Only write real, current offers here. Do not list an item or a price
-         the store is not actually running this week.
+         Only write real, current offers. Never list an item or a price the
+         store is not running this week.
          ========================================================== -->
 
+    <!-- FOOD SPECIALS LIST (off)
     <div class="specials-board">
-
-      <!-- Posting Agent: Arabic Majlis Collection at World Food Halal Market (approved 2026-12-20) -->
       <div class="special-card">
-        <h3>Arabic Majlis Collection at World Food Halal Market</h3>
-        <p>The Arabic Majlis Collection — 9 majlis sofa models from the Sultans Collection — is now available at World Food Halal Market. Each set includes 1 seat cushion, 2 backrest pillows and 2 armrests, made with 28-density high-resilience furniture foam. Local stock with fast delivery. Speak with the store manager to order.</p>
-        <p class="special-meta">6626 Penn Ave S, Richfield, MN 55423 · Open daily · 651-252-0042</p>
-        <a class="special-call" href="tel:+16512520042">Call 651-252-0042</a>
+        <h3>Item name</h3>
+        <p>One short sentence about the item.</p>
+        <span class="special-price">Offer goes here</span>
       </div>
-
     </div>
+    END FOOD SPECIALS LIST -->
 
+    <!-- NO SPECIALS LISTED: delete this block when food specials are shown above. -->
+    <div class="specials-empty">
+      <h2>Call for This Week&#8217;s Meat, Bakery and Grocery Offers</h2>
+      <p>Tell us what you are cooking and we will tell you what is on offer and in the case today.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:6512520042">Call (651) 252-0042</a>
+        <a class="btn btn-outline" href="/halal-meat-richfield/">See the Meat Counter</a>
+      </div>
+    </div>
+    <!-- END NO SPECIALS LISTED -->
 
-    <!-- WEEKLY SPECIALS: END OF EDITABLE AREA -->
+    <!-- FOOD SPECIALS: END OF EDITABLE AREA -->
 
   </section>
   <section class="section">
@@ -177,6 +178,35 @@
       </a>
     </div>
   </section>
+  <!-- Hidden until WHATSAPP_INVITE is set at the top of assets/js/main.js. -->
+  <section class="section specials-signup" aria-label="Get our weekly specials on WhatsApp" data-whatsapp hidden>
+    <div class="signup-band">
+      <div class="signup-copy">
+        <p class="eyebrow">Weekly Specials</p>
+        <h2>Get our weekly specials on WhatsApp</h2>
+        <p>Join the World Food Halal Market WhatsApp Community for store specials and news.</p>
+      </div>
+      <a class="btn btn-primary" data-whatsapp-link target="_blank" rel="noopener noreferrer">Join on WhatsApp</a>
+    </div>
+  </section>
+  <section class="section categories">
+    <div class="section-heading">
+      <p class="eyebrow">Also in Store</p>
+      <h2>For Your Home</h2>
+    </div>
+    <!-- ALSO IN STORE: cards for goods that are not food go in this board. -->
+    <div class="specials-board">
+
+      <!-- Posting Agent: Arabic Majlis Collection at World Food Halal Market (approved 2026-12-20) -->
+      <div class="special-card">
+        <h3>Arabic Majlis Collection at World Food Halal Market</h3>
+        <p>The Arabic Majlis Collection — 9 majlis sofa models from the Sultans Collection — is now available at World Food Halal Market. Each set includes 1 seat cushion, 2 backrest pillows and 2 armrests, made with 28-density high-resilience furniture foam. Local stock with fast delivery. Speak with the store manager to order.</p>
+        <p class="special-meta">6626 Penn Ave S, Richfield, MN 55423 · Open daily · 651-252-0042</p>
+        <a class="special-call" href="tel:+16512520042">Call 651-252-0042</a>
+      </div>
+
+    </div>
+  </section>
 </main>
 
 
@@ -196,6 +226,7 @@
               <li><a href="/halal-meat-richfield/">Meat Counter</a></li>
               <li><a href="/afghan-bakery-richfield/">Bakery</a></li>
               <li><a href="/specials/">Weekly Specials</a></li>
+              <li><a href="/ramadan/">Ramadan</a></li>
               <li><a href="/products/">Products</a></li>
               <li><a href="/about/">About Us</a></li>
               <li><a href="/faq/">FAQ</a></li>
