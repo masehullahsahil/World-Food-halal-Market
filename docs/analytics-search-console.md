@@ -1,10 +1,16 @@
-# Analytics and Search Console Hooks
+# Analytics and Search Console
 
-No GA4 Measurement ID or Google Search Console verification token is present in this repository.
+Every page loads GA4 (`G-ZPPYXEC9VF`) and carries the Search Console
+verification tag.
 
-When verified IDs are available, add them to the `<head>` of each static HTML page:
+`assets/js/main.js` also sends one event per tap:
 
-- Google Search Console: replace the existing verification hook comment with the supplied `google-site-verification` meta tag.
-- GA4: replace the existing GA4 hook comment with the official `gtag.js` snippet containing the real Measurement ID.
+| Event | When |
+|---|---|
+| `call_click` | a phone link is tapped |
+| `directions_click` | a Google Maps directions link is tapped |
+| `whatsapp_click` | a "Join on WhatsApp" button is tapped |
 
-Do not add placeholder IDs or unverified tracking tokens.
+GA4 adds the page to each event by itself. To count them as results, open
+GA4 > Admin > Events once they have started arriving and mark each one as a key
+event. A tap on a phone link is not proof that a call was made.

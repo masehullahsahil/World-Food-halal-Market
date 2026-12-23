@@ -141,6 +141,16 @@
           </article>
         </div>
       </section>
+      <section class="section ramadan-promo" data-show-until="2027-03-10">
+        <div class="signup-band">
+          <div class="signup-copy">
+            <p class="eyebrow">Ramadan 2027</p>
+            <h2>Order Your Ramadan Meat Early</h2>
+            <p>Halal meat cut to order, fresh Afghan naan, and dates, rice and spices in one stop.</p>
+          </div>
+          <a class="btn btn-primary" href="/ramadan/">Plan for Ramadan</a>
+        </div>
+      </section>
       <section class="section specials-promo">
         <div class="promo-band">
           <div class="promo-copy">
@@ -154,32 +164,15 @@
           </div>
         </div>
       </section>
-      <section class="section specials-signup" aria-label="Get our weekly specials by email">
+      <!-- Hidden until WHATSAPP_INVITE is set at the top of assets/js/main.js. -->
+      <section class="section specials-signup" aria-label="Get our weekly specials on WhatsApp" data-whatsapp hidden>
         <div class="signup-band">
           <div class="signup-copy">
             <p class="eyebrow">Weekly Specials</p>
-            <h2>Get our weekly specials</h2>
-            <p>Fresh deals from World Food Halal Market, straight to your inbox.</p>
-            <p class="signup-note">We only email about store specials. No spam.</p>
+            <h2>Get our weekly specials on WhatsApp</h2>
+            <p>Join the World Food Halal Market WhatsApp Community for store specials and news.</p>
           </div>
-          <form class="signup-form" data-signup-form novalidate>
-            <div class="signup-fields">
-              <label class="signup-field">
-                <span>Name</span>
-                <input type="text" name="name" autocomplete="name" maxlength="120" placeholder="Your name"/>
-              </label>
-              <label class="signup-field">
-                <span>Email</span>
-                <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required/>
-              </label>
-              <button class="btn btn-primary signup-button" type="submit">Sign up</button>
-            </div>
-            <p class="signup-status" data-signup-status role="alert" hidden></p>
-          </form>
-          <div class="signup-success" data-signup-success role="status" hidden>
-            <h3>Thank you — you&#8217;re on the list!</h3>
-            <p data-signup-success-text>Watch your inbox for fresh deals from World Food Halal Market.</p>
-          </div>
+          <a class="btn btn-primary" data-whatsapp-link target="_blank" rel="noopener noreferrer">Join on WhatsApp</a>
         </div>
       </section>
       <section class="section categories">
@@ -355,6 +348,7 @@
               <li><a href="/halal-meat-richfield/">Meat Counter</a></li>
               <li><a href="/afghan-bakery-richfield/">Bakery</a></li>
               <li><a href="/specials/">Weekly Specials</a></li>
+              <li><a href="/ramadan/">Ramadan</a></li>
               <li><a href="/products/">Products</a></li>
               <li><a href="/about/">About Us</a></li>
               <li><a href="/faq/">FAQ</a></li>
